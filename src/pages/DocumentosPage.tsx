@@ -114,7 +114,7 @@ export default function DocumentosPage() {
               <CardHeader className="flex flex-row items-center justify-between">
                 <div>
                   <CardTitle className="text-sm text-zinc-900">
-                    Upload
+                    Subir Archivos
                   </CardTitle>
                   <div className="mt-1 text-xs text-zinc-500">
                     Selecciona cliente y PDF.
