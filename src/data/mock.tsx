@@ -8,7 +8,7 @@ import type {
 } from "./types";
 
 export const mock = {
-  me: { name: "Camila", role: "admin" as Role },
+  me: { name: "Camila", role: "Administrador" as Role },
 
   clients: [
     {

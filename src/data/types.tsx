@@ -1,4 +1,4 @@
-export type Role = "admin" | "ejecutivo" | "viewer";
+export type Role = "Administrador" | "ejecutivo" | "viewer";
 
 export type ResultadoCliente =
   | "Exitoso"

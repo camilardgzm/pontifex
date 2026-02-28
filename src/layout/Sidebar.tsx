@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
-import { LayoutDashboard, Users, FileText, Wand2, BarChart3 } from "lucide-react";
+import { LayoutDashboard, Users, FileText, Wand2, BarChart3, UsersRound } from "lucide-react";
 import { mock } from "../data/mock";
 
 function cn(...classes: Array<string | undefined | false>) {
@@ -89,6 +89,13 @@ export default function Sidebar({ compact }: { compact?: boolean }) {
           label="KPIs & Score"
           compact={compact}
         />
+
+        <NavItem
+            to="/admin-cuentas"
+            icon={<UsersRound className="h-4 w-4" />}
+            label="Administración"
+            compact={compact}
+          />
       </nav>
     </div>
   );

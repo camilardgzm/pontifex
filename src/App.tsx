@@ -7,6 +7,7 @@ import ClienteDetailPage from "./pages/ClienteDetailPage";
 import DocumentosPage from "./pages/DocumentosPage";
 import ProcesamientoPage from "./pages/ProcesamientoPage";
 import KPIsScorePage from "./pages/KPIsScorePage";
+import AdminCuentasPage from "./pages/AdminCuentasPage";
 
 function RequireAuth({ children }: { children: React.ReactNode }) {
   // UI-only
@@ -66,6 +67,8 @@ export default function App() {
       />
 
       <Route path="*" element={<Navigate to="/" replace />} />
+
+      <Route path="/admin-cuentas" element={<AdminCuentasPage />} />
     </Routes>
   );
 }
