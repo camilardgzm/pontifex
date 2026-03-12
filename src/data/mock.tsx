@@ -13,11 +13,11 @@ export const mock = {
   clients: [
     {
       id: "c1",
-      name: "Grupo Rivera",
-      email: "contacto@rivera.mx",
+      name: "Petreos y Asfaltos",
+      email: "petreos_y_asfaltos@gmail.com",
       phone: "+52 662 000 0000",
-      industry: "Servicios financieros",
-      resultado: "Exitoso",
+      industry: "Construcción",
+      resultado: "Declinado",
       updatedAt: "2026-02-26",
     },
     {
@@ -35,7 +35,7 @@ export const mock = {
       email: "info@luna.mx",
       phone: "+52 662 222 2222",
       industry: "Construcción",
-      resultado: "Declinado",
+      resultado: "Exitoso",
       updatedAt: "2026-02-15",
     },
     {
@@ -74,7 +74,7 @@ export const mock = {
       clientId: "c1",
       createdAt: "2026-02-20 10:21",
       updatedAt: "2026-02-20 10:35",
-      descripcion: "Master consolidado Febrero • Grupo Rivera",
+      descripcion: "Informe Integral consolidado Febrero • Grupo Rivera",
       estado: "listo",
       outputName: "Master_Rivera_Feb.xlsx",
       kpis: {

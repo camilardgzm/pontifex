@@ -1,7 +1,7 @@
 
 import { Link } from "react-router-dom";
 import { Button } from "../components/ui/button";
-import { Input } from "../components/ui/input";
+
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -11,7 +11,7 @@ import {
   DropdownMenuTrigger,
 } from "../components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "../components/ui/sheet";
-import { LogOut, Menu, Search, Settings } from "lucide-react";
+import { LogOut, Menu, Settings } from "lucide-react";
 import Sidebar from "./Sidebar";
 import { mock } from "../data/mock";
 
@@ -37,22 +37,21 @@ export default function Topbar() {
           </Sheet>
 
           <Link to="/" className="flex items-center gap-2">
-            <div className="grid h-8 w-8 place-items-center rounded-xl bg-primary text-primary-foreground">
-              PF
-            </div>
+            <img
+  src="/pontifex.png"
+  alt="Pontifex"
+  className="h-8 w-8 object-contain"
+/>
             <div className="leading-tight">
               <div className="text-sm font-semibold">Pontifex</div>
-              <div className="text-xs text-muted-foreground">CRM + PDFs → Excel</div>
+
             </div>
           </Link>
         </div>
 
         <div className="flex items-center gap-2">
           <div className="hidden w-72 md:block">
-            <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
-              <Input className="pl-9" placeholder="Buscar clientes, documentos…" />
-            </div>
+            
           </div>
 
           <DropdownMenu>

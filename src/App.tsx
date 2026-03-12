@@ -4,10 +4,9 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import DashboardPage from "./pages/DashboardPage";
 import ClientesPage from "./pages/ClientesPage";
 import ClienteDetailPage from "./pages/ClienteDetailPage";
-import DocumentosPage from "./pages/DocumentosPage";
-import ProcesamientoPage from "./pages/ProcesamientoPage";
-import KPIsScorePage from "./pages/KPIsScorePage";
+import DiagnosticoPage from "./pages/Diagnostico";
 import AdminCuentasPage from "./pages/AdminCuentasPage";
+import ChatEstrategicoPage from "./pages/ChatEstrategicoPage";
 
 function RequireAuth({ children }: { children: React.ReactNode }) {
   // UI-only
@@ -42,26 +41,20 @@ export default function App() {
         }
       />
       <Route
-        path="/documentos"
-        element={
-          <RequireAuth>
-            <DocumentosPage />
-          </RequireAuth>
-        }
-      />
-      <Route
-        path="/procesamiento"
-        element={
-          <RequireAuth>
-            <ProcesamientoPage />
-          </RequireAuth>
-        }
-      />
-      <Route
         path="/kpisscore"
         element={
           <RequireAuth>
-            <KPIsScorePage/>
+            <DiagnosticoPage/>
+          </RequireAuth>
+
+        }
+        />
+
+      <Route
+        path="/chat-estrategico"
+        element={
+          <RequireAuth>
+            <ChatEstrategicoPage />
           </RequireAuth>
         }
       />
@@ -69,6 +62,8 @@ export default function App() {
       <Route path="*" element={<Navigate to="/" replace />} />
 
       <Route path="/admin-cuentas" element={<AdminCuentasPage />} />
+
+      <Route path="/chat-estrategico" element={<ChatEstrategicoPage />} />
     </Routes>
   );
 }

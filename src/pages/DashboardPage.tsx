@@ -1,12 +1,25 @@
 import React from "react";
-import { Button } from "../components/ui/button";
+
 import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card";
 import { Badge } from "../components/ui/badge";
-import { Download, Users, FileText, Sheet, Clock, AlertTriangle } from "lucide-react";
+import { Users, FileText, Sheet, Clock, AlertTriangle } from "lucide-react";
 import AppShell from "../layout/AppShell";
 import { mock } from "../data/mock";
+import {
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  PieChart,
+  Pie,
+  Cell,
+  CartesianGrid,
+  Legend,
+} from "recharts";
 
-// ✅ Utilidad simple para clases
+// Utilidad simple para clases
 function cn(...classes: Array<string | false | undefined | null>) {
   return classes.filter(Boolean).join(" ");
 }
@@ -102,19 +115,28 @@ function StatCard({
   );
 }
 
+const PIE_COLORS = ["#22c55e", "#f59e0b", "#ef4444", "#3b82f6"];
+
 export default function DashboardPage() {
   const processed = mock.documents.filter((d) => d.status === "Procesado").length;
   const pending = mock.documents.filter((d) => d.status !== "Procesado").length;
 
-  // ✅ Arriba: solo los COMPLETAMENTE listos
   const mastersListos = mock.masterClientes.filter((m) => m.estado === "listo").length;
-
-  // ✅ Para mostrar badge en la lista (sí queremos que aparezcan)
   const mastersError = mock.masterClientes.filter((m) => m.estado === "error").length;
+
+  const docsChartData = [
+    { name: "Procesados", value: processed },
+    { name: "Pendientes", value: pending },
+  ];
+
+  const informesChartData = [
+    { name: "Listos", value: mastersListos },
+    { name: "Error", value: mastersError },
+  ];
 
   return (
     <AppShell>
-      {/* ✅ Top stats */}
+      {/* Top stats */}
       <div className="grid gap-4 md:grid-cols-3">
         <StatCard
           label="Clientes"
@@ -125,16 +147,15 @@ export default function DashboardPage() {
         />
 
         <StatCard
-          label="PDFs pendientes"
+          label="Documentos pendientes"
           value={String(pending)}
           hint={`${processed} procesados`}
           tone={pending > 0 ? "amber" : "green"}
           Icon={pending > 0 ? Clock : FileText}
         />
 
-        {/* ✅ SOLO LISTOS */}
         <StatCard
-          label="Másters generados"
+          label="Informes generados"
           value={String(mastersListos)}
           hint={mastersListos > 0 ? "Listos para descargar" : "Aún no hay másters"}
           tone="blue"
@@ -142,13 +163,71 @@ export default function DashboardPage() {
         />
       </div>
 
+      {/* NUEVAS GRÁFICAS */}
       <div className="mt-6 grid gap-4 md:grid-cols-2">
-        {/* ✅ Máster Clientes recientes (aquí SI salen errores) */}
+        {/* Gráfica 1 */}
+        <Card className="rounded-3xl border border-zinc-200/70 bg-white shadow-sm">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-semibold text-zinc-900">
+              Estado de documentos
+            </CardTitle>
+          </CardHeader>
+
+          <CardContent>
+            <div className="h-72">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={docsChartData}>
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                  <XAxis dataKey="name" tick={{ fontSize: 12 }} />
+                  <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
+                  <Tooltip />
+                  <Bar dataKey="value" radius={[10, 10, 0, 0]} fill="#8b5cf6" />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Gráfica 2 */}
+        <Card className="rounded-3xl border border-zinc-200/70 bg-white shadow-sm">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-semibold text-zinc-900">
+              Estado de informes integrales
+            </CardTitle>
+          </CardHeader>
+
+          <CardContent>
+            <div className="h-72">
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    data={informesChartData}
+                    dataKey="value"
+                    nameKey="name"
+                    innerRadius={55}
+                    outerRadius={90}
+                    paddingAngle={4}
+                  >
+                    {informesChartData.map((_, index) => (
+                      <Cell key={index} fill={PIE_COLORS[index % PIE_COLORS.length]} />
+                    ))}
+                  </Pie>
+                  <Tooltip />
+                  <Legend />
+                </PieChart>
+              </ResponsiveContainer>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="mt-6 grid gap-4 md:grid-cols-2">
+        {/* Máster Clientes recientes */}
         <Card className="rounded-3xl border border-zinc-200/70 bg-white shadow-sm">
           <CardHeader className="pb-2">
             <div className="flex items-center justify-between gap-3">
               <CardTitle className="text-sm font-semibold text-zinc-900">
-                Máster Clientes recientes
+                Informes Integrales recientes
               </CardTitle>
 
               <div className="flex items-center gap-2">
@@ -204,26 +283,11 @@ export default function DashboardPage() {
                     </Badge>
                   </div>
 
-                  {/* ✅ Descarga si está listo */}
-                  {isOk && m.outputName && (
-                    <div className="mt-4">
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        className="rounded-full border-zinc-200/70 bg-white text-black hover:bg-zinc-50"
-                      >
-                        <Download className="mr-2 h-4 w-4" />
-                        Descargar {m.outputName}
-                      </Button>
-                    </div>
-                  )}
-
-                  {/* ✅ Mensaje si hay error (rojo suave) */}
                   {!isOk && (
                     <div className="mt-4 flex items-start gap-2 rounded-2xl border border-rose-200/80 bg-rose-50/60 p-3 text-xs text-rose-700/90">
                       <AlertTriangle className="mt-0.5 h-4 w-4 text-rose-600" />
                       <div>
-                        Hubo un problema al generar el Máster. Reintenta desde Procesamiento.
+                        Hubo un problema al generar el Informe Integral. Reintenta desde Procesamiento.
                       </div>
                     </div>
                   )}
@@ -252,11 +316,10 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            {/* ✅ Aquí solo mostramos listos */}
             <div className="rounded-2xl border border-sky-200/70 bg-sky-50/40 p-4">
               <div className="flex items-center gap-2 text-sm font-medium text-zinc-900">
                 <Sheet className="h-4 w-4 text-sky-600" />
-                Másters
+                Informes
               </div>
               <div className="mt-1 text-sm text-zinc-600">
                 {mastersListos} disponibles para descargar.
